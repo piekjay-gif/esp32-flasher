@@ -464,7 +464,7 @@ async function flashProject(id, btn) {
     // Verbinden exact zoals ESP Web Tools (en de Marauder-webflasher):
     // esptool-js 0.7.0, Transport(port), een enkele loader.main().
     // Verbinden/sync op romBaudrate 115200, daarna schakelt esptool-js
-    // zelf om naar baudrate 460800 voor het schrijven (changeBaudrate
+    // zelf om naar baudrate 115200 voor het schrijven (changeBaudrate
     // na de stub); lukt omhoog schakelen niet (bijv. bord reset bij
     // heropenen poort), dan valt de library zelf terug op 115200.
     // Eerdere eigen strategieen (connect() per poging, poort heropenen)
@@ -480,13 +480,13 @@ async function flashProject(id, btn) {
     }
     async function tryMain(mode, label) {
       transport = new Transport(port);
-      loader = new ESPLoader({ transport, baudrate: 460800,
+      loader = new ESPLoader({ transport, baudrate: 115200,
                                romBaudrate: 115200,
                                enableTracing: false, terminal,
                                debugLogging: true });
       log("[diag] Connecting (" + label + ", main(" +
           (mode ? JSON.stringify(mode) : "") +
-          "), esptool-js 0.7.0, sync 115200 -> flashing 460800)");
+          "), esptool-js 0.7.0, sync 115200 -> flashing 115200)");
       chipDesc = await loader.main(mode);
       await loader.flashId();
       log("[diag] Connected (" + label + "): " + chipDesc);
