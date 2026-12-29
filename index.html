@@ -273,15 +273,15 @@
     <section class="card">
       <div class="card-head">
         <h2>Trolley Power Meter</h2>
-        <span class="badge badge-ver">v1</span>
+        <span class="badge badge-ver">v2 ESPHome</span>
       </div>
-      <p class="desc">Live power meter for the battery trolley.</p>
+      <p class="desc">ESPHome power meter for the battery trolley (PZEM). After flashing, join Wi-Fi "Trolley Meter Setup", open 192.168.4.1, enter your home Wi-Fi and it appears in Home Assistant.</p>
       <div class="badges">
         <span class="badge"><span class="badge-label">Board</span>Classic ESP32 DevKit</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
-        <span class="badge"><span class="badge-label">Firmware</span>1005kB</span>
+        <span class="badge"><span class="badge-label">Firmware</span>905kB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the power meter DevKit. Note: this overwrites whatever is on that board now.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the power meter DevKit. This overwrites whatever is on that board now.</p>
       <div class="card-actions">
         <button class="flash" data-project="trolley-meter">Connect and flash</button>
       </div>
@@ -353,7 +353,7 @@
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Power Meter", "chip": "ESP32", "total": 1028720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976}};
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Power Meter", "chip": "ESP32", "total": 926768}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976}};
 const FIRMWARE = null; // website variant: firmware via fetch(), see loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {

@@ -247,15 +247,15 @@
     },
     "trolley-meter": {
       "name": "Trolley Power Meter",
-      "version": "v1",
+      "version": "v2 ESPHome",
       "chip": "ESP32",
-      "total": 1028720,
+      "total": 926768,
       "parts": [
         {
           "name": "bootloader.bin",
           "offset": 4096,
-          "size": 25056,
-          "sha256": "70b01ba160d3586e500589fb54e259161fe56ff07f0599862c97caa4992fade4",
+          "size": 26304,
+          "sha256": "7ad748867463497b8a05f8b19df34bec1559569b6c36f93693267d3ea4e43120",
           "chunks": [
             "firmware/trolley-meter/bootloader.bin.000.b64"
           ]
@@ -264,7 +264,7 @@
           "name": "partitions.bin",
           "offset": 32768,
           "size": 3072,
-          "sha256": "aaae2888c5a6a348004b5b436f47abb25ae32e72d9003902955a998eda723edd",
+          "sha256": "3378acc9026a7b0c84e577c54543ee2c7e04c9233fcdbfd5c6f21e5ed5147790",
           "chunks": [
             "firmware/trolley-meter/partitions.bin.000.b64"
           ]
@@ -273,7 +273,7 @@
           "name": "boot_app0.bin",
           "offset": 57344,
           "size": 8192,
-          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
           "chunks": [
             "firmware/trolley-meter/boot_app0.bin.000.b64"
           ]
@@ -281,14 +281,13 @@
         {
           "name": "app.bin",
           "offset": 65536,
-          "size": 992400,
-          "sha256": "9d94d76f495959ca4476f8b292861faa1471554c73c6aea002757d4ca8970f4f",
+          "size": 889200,
+          "sha256": "0173c6a1bdda6732a2af1004684bd45a76de8a0e03cdf9fad5096d3b3d0c6e4a",
           "chunks": [
             "firmware/trolley-meter/app.bin.000.b64",
             "firmware/trolley-meter/app.bin.001.b64",
             "firmware/trolley-meter/app.bin.002.b64",
-            "firmware/trolley-meter/app.bin.003.b64",
-            "firmware/trolley-meter/app.bin.004.b64"
+            "firmware/trolley-meter/app.bin.003.b64"
           ]
         }
       ]
