@@ -42,6 +42,23 @@
     color:var(--muted); font-size:13.5px; line-height:1.6; }
   .section-title { font-size:13px; letter-spacing:.14em; text-transform:uppercase;
     color:var(--muted); margin:0 0 14px; font-weight:600; }
+  .home-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:34px; }
+  .cat-card { display:flex; flex-direction:column; align-items:flex-start; gap:8px;
+    text-align:left; background:linear-gradient(180deg, var(--panel-2), var(--panel));
+    border:1px solid var(--line); border-radius:18px; padding:28px 24px; cursor:pointer;
+    color:var(--text); font-family:inherit; transition:border-color .15s, transform .1s; }
+  .cat-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .cat-card:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .cat-icon { font-size:52px; line-height:1.1; }
+  .cat-icon-sm { font-size:26px; line-height:1; }
+  .cat-name { font-size:24px; font-weight:700; letter-spacing:-.01em; }
+  .cat-desc { color:var(--muted); font-size:14.5px; line-height:1.55; }
+  .cat-count { margin-top:6px; color:var(--accent); font-size:13.5px; font-weight:700; }
+  .backbtn { background:rgba(255,255,255,.05); color:#c9d1de; border:1px solid var(--line);
+    border-radius:10px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer;
+    margin-bottom:20px; font-family:inherit; }
+  .backbtn:hover { background:rgba(255,255,255,.10); color:#fff; }
+  .page[hidden] { display:none; }
   .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
   .category { margin-bottom:34px; }
   .category-head { display:flex; align-items:center; gap:11px; margin:0 0 14px;
@@ -119,12 +136,13 @@
   .note { color:var(--faint); font-size:13px; margin-top:18px; line-height:1.65; }
   @media (max-width:1100px) {
     .grid { grid-template-columns:1fr 1fr; }
+    .home-grid { grid-template-columns:1fr; }
   }
   @media (max-width:680px) {
     body { padding:0 14px 40px; }
     header { padding:32px 0 20px; }
     h1 { font-size:28px; }
-    .grid, .steps ol { grid-template-columns:1fr; }
+    .grid, .steps ol, .home-grid { grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -133,11 +151,11 @@
   <header>
     <div class="eyebrow">JP Racing &middot; Firmware</div>
     <h1>ESP32 <span class="accent">Flasher</span></h1>
-    <p class="sub">Flash je projecten direct vanuit Chrome, zonder Arduino IDE.
-    De firmware wordt bij het flashen van deze website opgehaald.</p>
+    <p class="sub">Kies een categorie en flash je project direct vanuit Chrome,
+    zonder Arduino IDE. De firmware wordt bij het flashen van deze website opgehaald.</p>
   </header>
 
-  <div class="steps">
+  <div class="steps" id="steps">
     <h2>Zo werkt het</h2>
     <ol>
       <li>Sluit het juiste bord aan met een USB-datakabel, alleen dat bord.</li>
@@ -151,9 +169,34 @@
   </div>
 
 
-  <section class="category">
+  <section class="page" id="page-home">
+    <h2 class="section-title">Kies een categorie</h2>
+    <div class="home-grid">
+      <button class="cat-card" type="button" data-page="auto">
+        <span class="cat-icon" aria-hidden="true">🚗</span>
+        <span class="cat-name">Auto</span>
+        <span class="cat-desc">Dashboards en diagnose voor de Golf.</span>
+        <span class="cat-count">3 projecten &rarr;</span>
+      </button>
+      <button class="cat-card" type="button" data-page="solar">
+        <span class="cat-icon" aria-hidden="true">☀️</span>
+        <span class="cat-name">Solar / Energie</span>
+        <span class="cat-desc">Zonnepaneel, MPPT en de battery trolley.</span>
+        <span class="cat-count">2 projecten &rarr;</span>
+      </button>
+      <button class="cat-card" type="button" data-page="fun">
+        <span class="cat-icon" aria-hidden="true">🐄</span>
+        <span class="cat-name">Fun and Memes</span>
+        <span class="cat-desc">Grappen en memes voor op het schermpje.</span>
+        <span class="cat-count">1 project &rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="page" id="page-auto" hidden>
+    <button class="backbtn" type="button" data-page="home">&larr; Alle categorie&euml;n</button>
     <div class="category-head">
-      <span class="folder" aria-hidden="true"></span>
+      <span class="cat-icon-sm" aria-hidden="true">🚗</span>
       <h2>Auto</h2>
       <span class="category-count">3 projecten</span>
     </div>
@@ -217,9 +260,10 @@
     </section>
     </div>
   </section>
-  <section class="category">
+  <section class="page" id="page-solar" hidden>
+    <button class="backbtn" type="button" data-page="home">&larr; Alle categorie&euml;n</button>
     <div class="category-head">
-      <span class="folder" aria-hidden="true"></span>
+      <span class="cat-icon-sm" aria-hidden="true">☀️</span>
       <h2>Solar / Energie</h2>
       <span class="category-count">2 projecten</span>
     </div>
@@ -264,6 +308,35 @@
     </section>
     </div>
   </section>
+  <section class="page" id="page-fun" hidden>
+    <button class="backbtn" type="button" data-page="home">&larr; Alle categorie&euml;n</button>
+    <div class="category-head">
+      <span class="cat-icon-sm" aria-hidden="true">🐄</span>
+      <h2>Fun and Memes</h2>
+      <span class="category-count">1 project</span>
+    </div>
+    <div class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>CYD Spinning Cow</h2>
+        <span class="badge badge-ver">v1</span>
+      </div>
+      <p class="desc">De spinning cow meme op je CYD. Tik links voor sneller, tik rechts voor muziek aan/uit.</p>
+      <div class="badges">
+        <span class="badge"><span class="badge-label">Bord</span>CYD 2,8 inch schermpje (USB-C + micro-USB)</span>
+        <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
+        <span class="badge"><span class="badge-label">Firmware</span>402kB</span>
+      </div>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen het CYD-schermpje aan, geen ander bord.</p>
+      <div class="card-actions">
+        <button class="flash" data-project="cyd-spinning-cow">Verbinden en flashen</button>
+      </div>
+      <div class="barwrap" hidden><div class="bar"></div></div>
+      <p class="status" role="status"></p>
+      <div class="errbox" hidden></div>
+    </section>
+    </div>
+  </section>
 
   <div class="terminal">
     <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="copylog" type="button">Log kopiëren</button></div>
@@ -278,7 +351,7 @@
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnose", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Scherm Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Vermogensmeter", "chip": "ESP32", "total": 1028720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}};
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnose", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Scherm Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Vermogensmeter", "chip": "ESP32", "total": 1028720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 411824}};
 const FIRMWARE = null; // website-variant: firmware via fetch(), zie loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {
@@ -535,6 +608,26 @@ document.getElementById("copylog").addEventListener("click", async (ev) => {
 document.querySelectorAll("button.flash").forEach(btn => {
   btn.addEventListener("click", () => flashProject(btn.dataset.project, btn));
 });
+// Pagina's: hoofdpagina met categorie-keuze, daarna een pagina per categorie.
+// De hash (#auto, #solar, #fun) onthoudt de pagina bij verversen/terug.
+function showPage(id) {
+  const target = document.getElementById("page-" + id) ? id : "home";
+  document.querySelectorAll(".page").forEach(pg => {
+    pg.hidden = pg.id !== "page-" + target;
+  });
+  document.getElementById("steps").hidden = target !== "home";
+  if (location.hash !== "#" + target) {
+    history.replaceState(null, "", "#" + target);
+  }
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-page]").forEach(el => {
+  el.addEventListener("click", () => showPage(el.dataset.page));
+});
+window.addEventListener("hashchange", () => {
+  showPage(location.hash.replace("#", "") || "home");
+});
+showPage(location.hash.replace("#", "") || "home");
 if (!("serial" in navigator)) {
   log("Let op: deze browser ondersteunt geen Web Serial. Open deze pagina in Chrome of Edge.");
 } else {
