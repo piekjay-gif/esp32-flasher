@@ -368,12 +368,16 @@ async function flashProject(id, btn) {
       write(data) { log("[esptool] " + data); }
     };
     // Verbinden exact zoals ESP Web Tools (en de Marauder-webflasher):
-    // esptool-js 0.7.0, Transport(port), baudrate 115200, een enkele
-    // loader.main(). Eerdere eigen strategieen (connect() per poging,
-    // poort heropenen) faalden op Jays CYD via USB-C terwijl ESP Web
-    // Tools daar wel verbindt. ESP Web Tools opent de poort eerst zelf
-    // (115200, buffer 8192, voor Improv) en sluit hem weer voordat
-    // ESPLoader hem opent; dat doen we hier ook na.
+    // esptool-js 0.7.0, Transport(port), een enkele loader.main().
+    // Verbinden/sync op romBaudrate 115200, daarna schakelt esptool-js
+    // zelf om naar baudrate 921600 voor het schrijven (changeBaudrate
+    // na de stub); lukt omhoog schakelen niet (bijv. bord reset bij
+    // heropenen poort), dan valt de library zelf terug op 115200.
+    // Eerdere eigen strategieen (connect() per poging, poort heropenen)
+    // faalden op Jays CYD via USB-C terwijl ESP Web Tools daar wel
+    // verbindt. ESP Web Tools opent de poort eerst zelf (115200,
+    // buffer 8192, voor Improv) en sluit hem weer voordat ESPLoader
+    // hem opent; dat doen we hier ook na.
     async function closePortFully() {
       if (transport) { try { await transport.disconnect(); } catch (e) {} }
       for (let i = 0; i < 30 && (port.readable || port.writable); i++) await sleep(100);
@@ -382,11 +386,13 @@ async function flashProject(id, btn) {
     }
     async function tryMain(mode, label) {
       transport = new Transport(port);
-      loader = new ESPLoader({ transport, baudrate: 115200,
+      loader = new ESPLoader({ transport, baudrate: 921600,
+                               romBaudrate: 115200,
                                enableTracing: false, terminal,
                                debugLogging: true });
       log("[diag] Verbinden (" + label + ", main(" +
-          (mode ? JSON.stringify(mode) : "") + "), esptool-js 0.7.0, 115200)");
+          (mode ? JSON.stringify(mode) : "") +
+          "), esptool-js 0.7.0, sync 115200 -> flashen 921600)");
       chipDesc = await loader.main(mode);
       await loader.flashId();
       log("[diag] Verbonden (" + label + "): " + chipDesc);
