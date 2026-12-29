@@ -4,7 +4,7 @@
   "projects": {
     "cyd-obd-diagnose": {
       "name": "CYD OBD Diagnose",
-      "version": "v3",
+      "version": "v4",
       "chip": "ESP32",
       "total": 1251104,
       "parts": [
@@ -39,7 +39,7 @@
           "name": "app.bin",
           "offset": 65536,
           "size": 1214784,
-          "sha256": "25085bf266a61e14f413242c529ca388da356ac6358a730f466d675ae025c674",
+          "sha256": "e286f8dafce06a70dc541d26eee272a18f1827887842b3aea3bf185b475ba3b1",
           "chunks": [
             "firmware/cyd-obd-diagnose/app.bin.000.b64",
             "firmware/cyd-obd-diagnose/app.bin.001.b64",
