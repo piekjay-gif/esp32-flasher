@@ -133,7 +133,7 @@
   .terminal-head .dot { width:9px; height:9px; border-radius:50%; background:#2a3140; }
   .terminal-head .dot:first-child { background:var(--accent); }
   #log { padding:14px 16px; font-family:Consolas, "Cascadia Mono", monospace;
-    font-size:12px; line-height:1.65; color:#8fd0a5; height:190px;
+    font-size:12px; line-height:1.65; color:#8fd0a5; height:110px;
     overflow:auto; white-space:pre-wrap; word-break:break-word; }
   .note { color:var(--faint); font-size:13px; margin-top:18px; line-height:1.65; }
   @media (max-width:1100px) {
@@ -343,7 +343,7 @@
   </section>
 
   <div class="terminal">
-    <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="serialmon" type="button">Serial monitor</button><button class="copylog" id="copylog" type="button" style="margin-left:8px">Copy log</button></div>
+    <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="togglelog" type="button">Hide log</button><button class="copylog" id="serialmon" style="margin-left:8px" type="button">Serial monitor</button><button class="copylog" id="copylog" type="button" style="margin-left:8px">Copy log</button></div>
     <div id="log"></div>
   </div>
   <p class="note">Only works in Chrome or Edge on a computer (Web Serial).
@@ -589,6 +589,11 @@ async function flashProject(id, btn) {
   }
 }
 
+document.getElementById("togglelog").addEventListener("click", (ev) => {
+  const hidden = logEl.style.display === "none";
+  logEl.style.display = hidden ? "" : "none";
+  ev.currentTarget.textContent = hidden ? "Hide log" : "Show log";
+});
 let monReader = null;
 document.getElementById("serialmon").addEventListener("click", async (ev) => {
   const btn = ev.currentTarget;
