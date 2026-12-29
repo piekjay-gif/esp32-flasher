@@ -186,7 +186,7 @@
         <span class="cat-icon" aria-hidden="true">☀️</span>
         <span class="cat-name">Solar / Energy</span>
         <span class="cat-desc">Solar panel, MPPT and the accu.</span>
-        <span class="cat-count">2 projects &rarr;</span>
+        <span class="cat-count">4 projects &rarr;</span>
       </button>
       <button class="cat-card" type="button" data-page="fun">
         <span class="cat-icon" aria-hidden="true">🐄</span>
@@ -269,7 +269,7 @@
     <div class="category-head">
       <span class="cat-icon-sm" aria-hidden="true">☀️</span>
       <h2>Solar / Energy</h2>
-      <span class="category-count">2 projects</span>
+      <span class="category-count">4 projects</span>
     </div>
     <div class="grid">
     <section class="card">
@@ -286,6 +286,44 @@
       <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the power meter DevKit. This overwrites whatever is on that board now.</p>
       <div class="card-actions">
         <button class="flash" data-project="trolley-meter">Connect and flash</button>
+      </div>
+      <div class="barwrap" hidden><div class="bar"></div></div>
+      <p class="status" role="status"></p>
+      <div class="errbox" hidden></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Accu PZEM Meter</h2>
+        <span class="badge badge-ver">v1 ESPHome</span>
+      </div>
+      <p class="desc">Simple ESPHome PZEM meter for the accu, straight into Home Assistant. After flashing, join Wi-Fi "Accu PZEM Setup", open 192.168.4.1 and enter your home Wi-Fi.</p>
+      <div class="badges">
+        <span class="badge"><span class="badge-label">Board</span>ESP32 DevKit (USB-C)</span>
+        <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
+        <span class="badge"><span class="badge-label">Firmware</span>867kB</span>
+      </div>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the PZEM DevKit. This overwrites whatever is on that board now.</p>
+      <div class="card-actions">
+        <button class="flash" data-project="accu-pzem">Connect and flash</button>
+      </div>
+      <div class="barwrap" hidden><div class="bar"></div></div>
+      <p class="status" role="status"></p>
+      <div class="errbox" hidden></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Victron Solar Meter</h2>
+        <span class="badge badge-ver">v1 ESPHome</span>
+      </div>
+      <p class="desc">Victron SmartSolar via Bluetooth into Home Assistant, on its own DevKit. After flashing, join Wi-Fi "Victron Meter Setup", open 192.168.4.1, enter home Wi-Fi, then add the bindkey in Home Assistant.</p>
+      <div class="badges">
+        <span class="badge"><span class="badge-label">Board</span>Classic ESP32 DevKit</span>
+        <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
+        <span class="badge"><span class="badge-label">Firmware</span>1,19MB</span>
+      </div>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the Victron DevKit. This overwrites whatever is on that board now.</p>
+      <div class="card-actions">
+        <button class="flash" data-project="victron-meter">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -355,7 +393,7 @@
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1405856, "baud": 921600, "erase": false}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576, "baud": 921600, "erase": false}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240, "baud": 115200, "erase": false}, "trolley-meter": {"name": "Accu Power Meter", "chip": "ESP32", "total": 1260064, "baud": 115200, "erase": true}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928, "baud": 921600, "erase": false}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976, "baud": 921600, "erase": false}};
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1405856, "baud": 921600, "erase": false}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576, "baud": 921600, "erase": false}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240, "baud": 115200, "erase": false}, "trolley-meter": {"name": "Accu Power Meter", "chip": "ESP32", "total": 1260064, "baud": 115200, "erase": true}, "accu-pzem": {"name": "Accu PZEM Meter", "chip": "ESP32", "total": 888064, "baud": 115200, "erase": true}, "victron-meter": {"name": "Victron Solar Meter", "chip": "ESP32", "total": 1249856, "baud": 115200, "erase": true}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928, "baud": 921600, "erase": false}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976, "baud": 921600, "erase": false}};
 const FIRMWARE = null; // website variant: firmware via fetch(), see loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {
