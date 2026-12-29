@@ -247,7 +247,7 @@
     },
     "trolley-meter": {
       "name": "Accu Power Meter",
-      "version": "v5 ESPHome",
+      "version": "v6 ESPHome",
       "chip": "ESP32",
       "total": 1258480,
       "parts": [
@@ -282,7 +282,7 @@
           "name": "app.bin",
           "offset": 65536,
           "size": 1220912,
-          "sha256": "ceea2bdcb3514a200a15eab72baaec7a8dd8d68f35ffcab4408d45ce532ab3df",
+          "sha256": "141ba309c2b4c053ef6ef1e7cab1bd88f220c456a9bc2de61209ee965c8b1981",
           "chunks": [
             "firmware/trolley-meter/app.bin.000.b64",
             "firmware/trolley-meter/app.bin.001.b64",
