@@ -612,9 +612,7 @@ document.getElementById("serialmon").addEventListener("click", async (ev) => {
       if (done) break;
       buf += value;
       let i;
-      while ((i = buf.indexOf("
-")) >= 0) { log(buf.slice(0, i).replace(/
-$/, "")); buf = buf.slice(i + 1); }
+      while ((i = buf.indexOf("\n")) >= 0) { log(buf.slice(0, i).replace(/\r$/, "")); buf = buf.slice(i + 1); }
     }
   } catch (e) { log("[monitor] " + (e.message || e)); }
   monReader = null; btn.textContent = "Serial monitor";
