@@ -342,7 +342,7 @@
   </section>
 
   <div class="terminal">
-    <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="copylog" type="button">Copy log</button></div>
+    <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="serialmon" type="button">Serial monitor</button><button class="copylog" id="copylog" type="button" style="margin-left:8px">Copy log</button></div>
     <div id="log"></div>
   </div>
   <p class="note">Only works in Chrome or Edge on a computer (Web Serial).
@@ -588,6 +588,31 @@ async function flashProject(id, btn) {
   }
 }
 
+let monReader = null;
+document.getElementById("serialmon").addEventListener("click", async (ev) => {
+  const btn = ev.currentTarget;
+  if (monReader) { try { await monReader.cancel(); } catch(e) {} monReader = null; btn.textContent = "Serial monitor"; log("[monitor] stopped"); return; }
+  try {
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    btn.textContent = "Stop monitor";
+    log("[monitor] connected at 115200, press RST on the board to see boot log");
+    const decoder = new TextDecoderStream();
+    port.readable.pipeTo(decoder.writable).catch(() => {});
+    monReader = decoder.readable.getReader();
+    let buf = "";
+    while (true) {
+      const { value, done } = await monReader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf("
+")) >= 0) { log(buf.slice(0, i).replace(/
+$/, "")); buf = buf.slice(i + 1); }
+    }
+  } catch (e) { log("[monitor] " + (e.message || e)); }
+  monReader = null; btn.textContent = "Serial monitor";
+});
 document.getElementById("copylog").addEventListener("click", async (ev) => {
   const btn = ev.currentTarget;
   const text = logEl.textContent;
