@@ -602,18 +602,24 @@ document.getElementById("serialmon").addEventListener("click", async (ev) => {
     const port = await navigator.serial.requestPort();
     await port.open({ baudRate: 115200 });
     btn.textContent = "Stop monitor";
-    log("[monitor] connected at 115200, press RST on the board to see boot log");
-    const decoder = new TextDecoderStream();
-    port.readable.pipeTo(decoder.writable).catch(() => {});
-    monReader = decoder.readable.getReader();
+    log("[monitor] connected at 115200, resetting board...");
+    try {
+      await port.setSignals({ dataTerminalReady: false, requestToSend: true });
+      await new Promise(r => setTimeout(r, 100));
+      await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+    } catch(e) { log("[monitor] auto-reset not available, press RST on the board"); }
+    monReader = port.readable.getReader();
+    const decoder = new TextDecoder();
     let buf = "";
     while (true) {
       const { value, done } = await monReader.read();
       if (done) break;
-      buf += value;
+      buf += decoder.decode(value, { stream: true });
       let i;
       while ((i = buf.indexOf("\n")) >= 0) { log(buf.slice(0, i).replace(/\r$/, "")); buf = buf.slice(i + 1); }
     }
+    try { monReader.releaseLock(); } catch(e) {}
+    try { await port.close(); } catch(e) {}
   } catch (e) { log("[monitor] " + (e.message || e)); }
   monReader = null; btn.textContent = "Serial monitor";
 });
