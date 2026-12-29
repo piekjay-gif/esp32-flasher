@@ -4,9 +4,9 @@
   "projects": {
     "cyd-obd-diagnose": {
       "name": "CYD OBD Diagnostics",
-      "version": "v6",
+      "version": "v7",
       "chip": "ESP32",
-      "total": 1252784,
+      "total": 1405856,
       "parts": [
         {
           "name": "bootloader.bin",
@@ -38,14 +38,15 @@
         {
           "name": "app.bin",
           "offset": 65536,
-          "size": 1216464,
-          "sha256": "5f0fd3c778ec08f407a272345fa71d0658e6299b9e5109483df345b43acbe840",
+          "size": 1369536,
+          "sha256": "dfc66bc2372d4c36a640f17585322a9d9e4d3614731554087044a246327acd21",
           "chunks": [
             "firmware/cyd-obd-diagnose/app.bin.000.b64",
             "firmware/cyd-obd-diagnose/app.bin.001.b64",
             "firmware/cyd-obd-diagnose/app.bin.002.b64",
             "firmware/cyd-obd-diagnose/app.bin.003.b64",
-            "firmware/cyd-obd-diagnose/app.bin.004.b64"
+            "firmware/cyd-obd-diagnose/app.bin.004.b64",
+            "firmware/cyd-obd-diagnose/app.bin.005.b64"
           ]
         }
       ]

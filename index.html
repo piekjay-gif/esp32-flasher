@@ -208,13 +208,13 @@
     <section class="card">
       <div class="card-head">
         <h2>CYD OBD Diagnostics</h2>
-        <span class="badge badge-ver">v6</span>
+        <span class="badge badge-ver">v7</span>
       </div>
       <p class="desc">Diagnostics app for the Golf 4: live data, fault codes and misfires.</p>
       <div class="badges">
         <span class="badge"><span class="badge-label">Board</span>CYD 2.8 inch screen (USB-C + micro-USB)</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
-        <span class="badge"><span class="badge-label">Firmware</span>1,19MB</span>
+        <span class="badge"><span class="badge-label">Firmware</span>1,34MB</span>
       </div>
       <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the CYD screen, no other board.</p>
       <div class="card-actions">
@@ -355,7 +355,7 @@
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1252784, "baud": 921600, "erase": false}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576, "baud": 921600, "erase": false}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240, "baud": 115200, "erase": false}, "trolley-meter": {"name": "Accu Power Meter", "chip": "ESP32", "total": 1258480, "baud": 115200, "erase": true}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928, "baud": 921600, "erase": false}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976, "baud": 921600, "erase": false}};
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1405856, "baud": 921600, "erase": false}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576, "baud": 921600, "erase": false}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240, "baud": 115200, "erase": false}, "trolley-meter": {"name": "Accu Power Meter", "chip": "ESP32", "total": 1258480, "baud": 115200, "erase": true}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928, "baud": 921600, "erase": false}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976, "baud": 921600, "erase": false}};
 const FIRMWARE = null; // website variant: firmware via fetch(), see loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {
