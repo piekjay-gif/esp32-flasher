@@ -3,7 +3,7 @@
   "chunkRawBytes": 245760,
   "projects": {
     "cyd-obd-diagnose": {
-      "name": "CYD OBD Diagnose",
+      "name": "CYD OBD Diagnostics",
       "version": "v4",
       "chip": "ESP32",
       "total": 1251104,
@@ -103,9 +103,9 @@
     },
     "cyd-spinning-cow": {
       "name": "CYD Spinning Cow",
-      "version": "v1",
+      "version": "v2",
       "chip": "ESP32",
-      "total": 411824,
+      "total": 410976,
       "parts": [
         {
           "name": "bootloader.bin",
@@ -137,8 +137,8 @@
         {
           "name": "app.bin",
           "offset": 65536,
-          "size": 375504,
-          "sha256": "6085dcd531ccb67caa329925c14e18e9eaa060e4c270804b3f8e1d57d475409a",
+          "size": 374656,
+          "sha256": "f83c83691deaa646e1710e14a86b5426dca1f6135610615e4875dab9b4c5324d",
           "chunks": [
             "firmware/cyd-spinning-cow/app.bin.000.b64",
             "firmware/cyd-spinning-cow/app.bin.001.b64"
@@ -198,7 +198,7 @@
       ]
     },
     "scherm-dashboard": {
-      "name": "Scherm Dashboard (Waveshare 5 inch)",
+      "name": "Screen Dashboard (Waveshare 5 inch)",
       "version": "v29",
       "chip": "ESP32-S3",
       "total": 1106576,
@@ -246,7 +246,7 @@
       ]
     },
     "trolley-meter": {
-      "name": "Trolley Vermogensmeter",
+      "name": "Trolley Power Meter",
       "version": "v1",
       "chip": "ESP32",
       "total": 1028720,

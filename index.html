@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -151,70 +151,70 @@
   <header>
     <div class="eyebrow">JP Racing &middot; Firmware</div>
     <h1>ESP32 <span class="accent">Flasher</span></h1>
-    <p class="sub">Kies een categorie en flash je project direct vanuit Chrome,
-    zonder Arduino IDE. De firmware wordt bij het flashen van deze website opgehaald.</p>
+    <p class="sub">Choose a category en flash your project straight from Chrome,
+    without Arduino IDE. Firmware is downloaded from this website when flashing.</p>
   </header>
 
   <div class="steps" id="steps">
-    <h2>Zo werkt het</h2>
+    <h2>How it works</h2>
     <ol>
-      <li>Sluit het juiste bord aan met een USB-datakabel, alleen dat bord.</li>
-      <li>Klik bij het project op <b>Verbinden en flashen</b>.</li>
-      <li>Kies de COM-poort van het bord in het Chrome-venster.</li>
-      <li>Wacht tot de balk vol is en er <b>Klaar</b> staat. Trek de kabel er tijdens het flashen niet uit.</li>
+      <li>Connect the right board with a USB data cable, only that board.</li>
+      <li>Click <b>Connect and flash</b> on the project.</li>
+      <li>Pick the board COM port in the Chrome window.</li>
+      <li>Wait until the bar is full and it says <b>Done</b>. Do not unplug the cable while flashing.</li>
     </ol>
-    <p class="tip">Blijft verbinden hangen? Houd dan de <b>BOOT</b>-knop op het bord ingedrukt,
-    klik opnieuw op Verbinden en flashen, en laat BOOT los zodra het flashen begint.
-    Heeft het bord geen BOOT-knop, druk dan kort op RESET terwijl je verbindt.</p>
+    <p class="tip">Connection stuck? Hold the <b>BOOT</b> button on the board,
+    click Connect and flash again, and release BOOT once flashing starts.
+    No BOOT button? Briefly press RESET while connecting.</p>
   </div>
 
 
   <section class="page" id="page-home">
-    <h2 class="section-title">Kies een categorie</h2>
+    <h2 class="section-title">Choose a category</h2>
     <div class="home-grid">
       <button class="cat-card" type="button" data-page="auto">
         <span class="cat-icon" aria-hidden="true">🚗</span>
         <span class="cat-name">Auto</span>
-        <span class="cat-desc">Dashboards en diagnose voor de Golf.</span>
-        <span class="cat-count">3 projecten &rarr;</span>
+        <span class="cat-desc">Dashboards and diagnostics for the Golf.</span>
+        <span class="cat-count">3 projects &rarr;</span>
       </button>
       <button class="cat-card" type="button" data-page="solar">
         <span class="cat-icon" aria-hidden="true">☀️</span>
-        <span class="cat-name">Solar / Energie</span>
-        <span class="cat-desc">Zonnepaneel, MPPT en de battery trolley.</span>
-        <span class="cat-count">2 projecten &rarr;</span>
+        <span class="cat-name">Solar / Energy</span>
+        <span class="cat-desc">Solar panel, MPPT and the battery trolley.</span>
+        <span class="cat-count">2 projects &rarr;</span>
       </button>
       <button class="cat-card" type="button" data-page="fun">
         <span class="cat-icon" aria-hidden="true">🐄</span>
         <span class="cat-name">Fun and Memes</span>
-        <span class="cat-desc">Grappen en memes voor op het schermpje.</span>
+        <span class="cat-desc">Jokes and memes for the little screen.</span>
         <span class="cat-count">1 project &rarr;</span>
       </button>
     </div>
   </section>
 
   <section class="page" id="page-auto" hidden>
-    <button class="backbtn" type="button" data-page="home">&larr; Alle categorie&euml;n</button>
+    <button class="backbtn" type="button" data-page="home">&larr; All categories</button>
     <div class="category-head">
       <span class="cat-icon-sm" aria-hidden="true">🚗</span>
       <h2>Auto</h2>
-      <span class="category-count">3 projecten</span>
+      <span class="category-count">3 projects</span>
     </div>
     <div class="grid">
     <section class="card">
       <div class="card-head">
-        <h2>CYD OBD Diagnose</h2>
+        <h2>CYD OBD Diagnostics</h2>
         <span class="badge badge-ver">v4</span>
       </div>
-      <p class="desc">Diagnose-app voor de Golf 4: live data, foutcodes en misfires.</p>
+      <p class="desc">Diagnostics app for the Golf 4: live data, fault codes and misfires.</p>
       <div class="badges">
-        <span class="badge"><span class="badge-label">Bord</span>CYD 2,8 inch schermpje (USB-C + micro-USB)</span>
+        <span class="badge"><span class="badge-label">Board</span>CYD 2.8 inch screen (USB-C + micro-USB)</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
         <span class="badge"><span class="badge-label">Firmware</span>1,19MB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen het CYD-schermpje aan, geen ander bord.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the CYD screen, no other board.</p>
       <div class="card-actions">
-        <button class="flash" data-project="cyd-obd-diagnose">Verbinden en flashen</button>
+        <button class="flash" data-project="cyd-obd-diagnose">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -222,18 +222,18 @@
     </section>
     <section class="card">
       <div class="card-head">
-        <h2>Scherm Dashboard (Waveshare 5 inch)</h2>
+        <h2>Screen Dashboard (Waveshare 5 inch)</h2>
         <span class="badge badge-ver">v29</span>
       </div>
-      <p class="desc">Digitale tellerbak met boot-logo, swipe, dimmen en foutcodes wissen.</p>
+      <p class="desc">Digital instrument cluster with boot logo, swipe, dimming and fault code clearing.</p>
       <div class="badges">
-        <span class="badge"><span class="badge-label">Bord</span>Waveshare 5 inch scherm (ESP32-S3, USB-C)</span>
+        <span class="badge"><span class="badge-label">Board</span>Waveshare 5 inch screen (ESP32-S3, USB-C)</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32‑S3</span>
         <span class="badge"><span class="badge-label">Firmware</span>1,06MB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen het Waveshare-scherm aan via USB-C, geen 12V erop tijdens het flashen.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the Waveshare screen via USB-C, no 12V on it while flashing.</p>
       <div class="card-actions">
-        <button class="flash" data-project="scherm-dashboard">Verbinden en flashen</button>
+        <button class="flash" data-project="scherm-dashboard">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -244,15 +244,15 @@
         <h2>DevKit OBD Dashboard TDI</h2>
         <span class="badge badge-ver">v22</span>
       </div>
-      <p class="desc">OBD-dashboard via wifi voor de oude DevKit.</p>
+      <p class="desc">OBD dashboard over Wi-Fi for the old DevKit.</p>
       <div class="badges">
-        <span class="badge"><span class="badge-label">Bord</span>Klassieke ESP32 DevKit</span>
+        <span class="badge"><span class="badge-label">Board</span>Classic ESP32 DevKit</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
         <span class="badge"><span class="badge-label">Firmware</span>1,73MB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen de DevKit aan, geen ander bord.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the DevKit, no other board.</p>
       <div class="card-actions">
-        <button class="flash" data-project="devkit-obd-tdi">Verbinden en flashen</button>
+        <button class="flash" data-project="devkit-obd-tdi">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -261,27 +261,27 @@
     </div>
   </section>
   <section class="page" id="page-solar" hidden>
-    <button class="backbtn" type="button" data-page="home">&larr; Alle categorie&euml;n</button>
+    <button class="backbtn" type="button" data-page="home">&larr; All categories</button>
     <div class="category-head">
       <span class="cat-icon-sm" aria-hidden="true">☀️</span>
-      <h2>Solar / Energie</h2>
-      <span class="category-count">2 projecten</span>
+      <h2>Solar / Energy</h2>
+      <span class="category-count">2 projects</span>
     </div>
     <div class="grid">
     <section class="card">
       <div class="card-head">
-        <h2>Trolley Vermogensmeter</h2>
+        <h2>Trolley Power Meter</h2>
         <span class="badge badge-ver">v1</span>
       </div>
-      <p class="desc">Live vermogensmeter voor de battery trolley.</p>
+      <p class="desc">Live power meter for the battery trolley.</p>
       <div class="badges">
-        <span class="badge"><span class="badge-label">Bord</span>Klassieke ESP32 DevKit</span>
+        <span class="badge"><span class="badge-label">Board</span>Classic ESP32 DevKit</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
         <span class="badge"><span class="badge-label">Firmware</span>1005kB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen de DevKit van de vermogensmeter aan. Let op: dit overschrijft wat er nu op dat bord staat.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the power meter DevKit. Note: this overwrites whatever is on that board now.</p>
       <div class="card-actions">
-        <button class="flash" data-project="trolley-meter">Verbinden en flashen</button>
+        <button class="flash" data-project="trolley-meter">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -292,15 +292,15 @@
         <h2>CYD Solar Dashboard</h2>
         <span class="badge badge-ver">v1</span>
       </div>
-      <p class="desc">Zonnepaneel (Victron MPPT via Bluetooth) en trolleyverbruik (PZEM) op een scherm.</p>
+      <p class="desc">Solar panel (Victron MPPT via Bluetooth) and trolley usage (PZEM) on one screen.</p>
       <div class="badges">
-        <span class="badge"><span class="badge-label">Bord</span>CYD 2,8 inch schermpje (USB-C + micro-USB)</span>
+        <span class="badge"><span class="badge-label">Board</span>CYD 2.8 inch screen (USB-C + micro-USB)</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
         <span class="badge"><span class="badge-label">Firmware</span>1,76MB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen het CYD-schermpje aan, geen ander bord. Dit vervangt de OBD-diagnose op dat schermpje.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the CYD screen, no other board. This replaces the OBD diagnostics on that screen.</p>
       <div class="card-actions">
-        <button class="flash" data-project="cyd-solar-dashboard">Verbinden en flashen</button>
+        <button class="flash" data-project="cyd-solar-dashboard">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -309,7 +309,7 @@
     </div>
   </section>
   <section class="page" id="page-fun" hidden>
-    <button class="backbtn" type="button" data-page="home">&larr; Alle categorie&euml;n</button>
+    <button class="backbtn" type="button" data-page="home">&larr; All categories</button>
     <div class="category-head">
       <span class="cat-icon-sm" aria-hidden="true">🐄</span>
       <h2>Fun and Memes</h2>
@@ -319,17 +319,17 @@
     <section class="card">
       <div class="card-head">
         <h2>CYD Spinning Cow</h2>
-        <span class="badge badge-ver">v1</span>
+        <span class="badge badge-ver">v2</span>
       </div>
-      <p class="desc">De spinning cow meme op je CYD. Tik links voor sneller, tik rechts voor muziek aan/uit.</p>
+      <p class="desc">The Polish Cow meme on your CYD. Tap left for faster, tap right for music on/off.</p>
       <div class="badges">
-        <span class="badge"><span class="badge-label">Bord</span>CYD 2,8 inch schermpje (USB-C + micro-USB)</span>
+        <span class="badge"><span class="badge-label">Board</span>CYD 2.8 inch screen (USB-C + micro-USB)</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
-        <span class="badge"><span class="badge-label">Firmware</span>402kB</span>
+        <span class="badge"><span class="badge-label">Firmware</span>401kB</span>
       </div>
-      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen het CYD-schermpje aan, geen ander bord.</p>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Connect only the CYD screen, no other board.</p>
       <div class="card-actions">
-        <button class="flash" data-project="cyd-spinning-cow">Verbinden en flashen</button>
+        <button class="flash" data-project="cyd-spinning-cow">Connect and flash</button>
       </div>
       <div class="barwrap" hidden><div class="bar"></div></div>
       <p class="status" role="status"></p>
@@ -339,20 +339,20 @@
   </section>
 
   <div class="terminal">
-    <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="copylog" type="button">Log kopiëren</button></div>
+    <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Log<button class="copylog" id="copylog" type="button">Copy log</button></div>
     <div id="log"></div>
   </div>
-  <p class="note">Werkt alleen in Chrome of Edge op de computer (Web Serial).
-  Op een iPhone of in Firefox werkt flashen niet. De flasher controleert de chip:
-  een ESP32-project weigert op een ESP32-S3-bord en andersom. Let wel op dat de CYD
-  en de DevKit allebei een ESP32 zijn; sluit dus echt het bord aan dat bij het project staat.</p>
+  <p class="note">Only works in Chrome or Edge on a computer (Web Serial).
+  Flashing does not work on an iPhone or in Firefox. The flasher checks the chip:
+  an ESP32 project refuses an ESP32-S3 board and vice versa. Note that the CYD
+  and the DevKit are both ESP32, so really connect the board listed for the project.</p>
 </main>
 
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnose", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Scherm Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Vermogensmeter", "chip": "ESP32", "total": 1028720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 411824}};
-const FIRMWARE = null; // website-variant: firmware via fetch(), zie loadFirmware()
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Power Meter", "chip": "ESP32", "total": 1028720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976}};
+const FIRMWARE = null; // website variant: firmware via fetch(), see loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {
   if (!(window.crypto && crypto.subtle)) return null;
@@ -362,20 +362,20 @@ async function sha256Hex(bytes) {
 }
 async function loadFirmware(id) {
   if (firmwareCache[id]) return firmwareCache[id];
-  log("[diag] Firmware ophalen voor " + id + " ...");
+  log("[diag] Fetching firmware for " + id + " ...");
   const manResp = await fetch("firmware/manifest.json", { cache: "no-cache" });
   if (!manResp.ok) {
-    throw new Error("Firmware-manifest laden mislukt (HTTP " + manResp.status + ")");
+    throw new Error("Loading firmware manifest failed (HTTP " + manResp.status + ")");
   }
   const manifest = await manResp.json();
   const proj = manifest.projects && manifest.projects[id];
-  if (!proj) throw new Error("Project " + id + " niet gevonden in firmware-manifest");
+  if (!proj) throw new Error("Project " + id + " not found in firmware manifest");
   const parts = [];
   for (const part of proj.parts) {
     const chunkBytes = await Promise.all(part.chunks.map(async (chunkPath) => {
       const resp = await fetch(chunkPath, { cache: "no-cache" });
       if (!resp.ok) {
-        throw new Error("Firmware-chunk laden mislukt: " + chunkPath +
+        throw new Error("Loading firmware chunk failed: " + chunkPath +
           " (HTTP " + resp.status + ")");
       }
       return b64ToBytes((await resp.text()).trim());
@@ -384,18 +384,18 @@ async function loadFirmware(id) {
     let off = 0;
     for (const chunk of chunkBytes) { data.set(chunk, off); off += chunk.length; }
     if (off !== part.size) {
-      throw new Error("Firmwaregrootte klopt niet voor " + part.name +
-        ": " + off + " in plaats van " + part.size + " bytes");
+      throw new Error("Firmware size mismatch for " + part.name +
+        ": " + off + " instead of " + part.size + " bytes");
     }
     const hash = await sha256Hex(data);
     if (hash && part.sha256 && hash !== part.sha256) {
-      throw new Error("Checksum klopt niet voor " + part.name +
-        " - ververs de pagina en probeer opnieuw");
+      throw new Error("Checksum mismatch for " + part.name +
+        " - refresh the page and try again");
     }
     parts.push({ offset: part.offset, size: part.size, data });
   }
   firmwareCache[id] = parts;
-  log("[diag] Firmware klaar: " + parts.length + " delen, " +
+  log("[diag] Firmware ready: " + parts.length + " parts, " +
     parts.reduce((s, p) => s + p.size, 0) + " bytes, checksums ok");
   return parts;
 }
@@ -434,7 +434,7 @@ async function flashProject(id, btn) {
     status.className = "status" + (cls ? " " + cls : "");
   }
   if (!("serial" in navigator)) {
-    setStatus("Deze browser kan niet flashen. Open deze pagina in Chrome of Edge op je computer.", "err");
+    setStatus("This browser cannot flash. Open this page in Chrome or Edge on your computer.", "err");
     return;
   }
   if (busy) return;
@@ -448,10 +448,10 @@ async function flashProject(id, btn) {
   let loader = null;
   let chipDesc = null;
   try {
-    setStatus("Kies de COM-poort van het bord...");
+    setStatus("Pick the board COM port...");
     const port = await navigator.serial.requestPort();
     const info = port.getInfo ? port.getInfo() : {};
-    log("[diag] Poort gekozen: USB VID=0x" + (info.usbVendorId||0).toString(16) +
+    log("[diag] Port selected: USB VID=0x" + (info.usbVendorId||0).toString(16) +
         " PID=0x" + (info.usbProductId||0).toString(16));
     const { ESPLoader, Transport } = window.__esptool;
     const terminal = {
@@ -482,58 +482,58 @@ async function flashProject(id, btn) {
                                romBaudrate: 115200,
                                enableTracing: false, terminal,
                                debugLogging: true });
-      log("[diag] Verbinden (" + label + ", main(" +
+      log("[diag] Connecting (" + label + ", main(" +
           (mode ? JSON.stringify(mode) : "") +
-          "), esptool-js 0.7.0, sync 115200 -> flashen 921600)");
+          "), esptool-js 0.7.0, sync 115200 -> flashing 921600)");
       chipDesc = await loader.main(mode);
       await loader.flashId();
-      log("[diag] Verbonden (" + label + "): " + chipDesc);
+      log("[diag] Connected (" + label + "): " + chipDesc);
     }
     try {
       await port.open({ baudRate: 115200, bufferSize: 8192 });
       await sleep(300);
       await port.close();
       await sleep(300);
-      log("[diag] Poort voorbereid zoals ESP Web Tools (openen/sluiten op 115200)");
+      log("[diag] Port prepared like ESP Web Tools (open/close at 115200)");
     } catch (e) {
-      log("[diag] Poort voorbereiden overgeslagen: " + (e.message || e));
+      log("[diag] Port preparation skipped: " + (e.message || e));
       try { await port.close(); } catch (e2) {}
     }
-    setStatus("Verbinden met het bord...");
+    setStatus("Connecting to the board...");
     try {
-      await tryMain(undefined, "automatische reset");
+      await tryMain(undefined, "automatic reset");
     } catch (e1) {
       const t1 = (e1 && e1.name ? e1.name + ": " : "") + (e1 && e1.message ? e1.message : String(e1));
-      attemptErrors.push("Poging 1 (automatische reset): " + t1);
-      showErrors("Fout bij verbinden - stuur deze regels door:");
-      log("[diag] Poging 1 mislukt: " + t1);
+      attemptErrors.push("Attempt 1 (automatic reset): " + t1);
+      showErrors("Connection error - send these lines:");
+      log("[diag] Attempt 1 failed: " + t1);
       await closePortFully();
       transport = null; loader = null; chipDesc = null;
-      setStatus("Automatisch verbinden lukt niet. Houd nu BOOT ingedrukt, druk kort op RST, " +
-        "laat RST los en blijf BOOT vasthouden. Poging 2 start over 8 seconden...");
-      log("[diag] Wacht 8s: zet het bord nu handmatig in downloadmodus (BOOT vasthouden, kort RST, BOOT blijven vasthouden)");
+      setStatus("Automatic connection failed. Hold BOOT now, briefly press RST, " +
+        "release RST and keep holding BOOT. Attempt 2 starts in 8 seconds...");
+      log("[diag] Waiting 8s: put the board in download mode manually (hold BOOT, briefly RST, keep holding BOOT)");
       await sleep(8000);
       try {
-        await tryMain("no_reset", "zonder reset (BOOT-modus)");
+        await tryMain("no_reset", "no reset (BOOT mode)");
       } catch (e2) {
         const t2 = (e2 && e2.name ? e2.name + ": " : "") + (e2 && e2.message ? e2.message : String(e2));
-        attemptErrors.push("Poging 2 (zonder reset (BOOT-modus)): " + t2);
-        showErrors("Fout bij verbinden - stuur deze regels door:");
-        log("[diag] Poging 2 mislukt: " + t2);
+        attemptErrors.push("Attempt 2 (no reset (BOOT mode)): " + t2);
+        showErrors("Connection error - send these lines:");
+        log("[diag] Attempt 2 failed: " + t2);
         throw e2;
       }
     }
     const chipName = (loader.chip && loader.chip.CHIP_NAME) || "";
-    log("[diag] Chip gevonden: " + chipDesc + " (" + chipName + "), verwacht: " + meta.chip);
+    log("[diag] Chip found: " + chipDesc + " (" + chipName + "), expected: " + meta.chip);
     if (chipName !== meta.chip) {
-      setStatus("Verkeerd bord! Dit project is voor " + meta.chip +
-        ", maar er zit een " + chipName + " aan de kabel. Er is niks geflasht. " +
-        "Sluit het juiste bord aan en probeer opnieuw.", "err");
+      setStatus("Wrong board! This project is for " + meta.chip +
+        ", but a " + chipName + " is on the cable. Nothing was flashed. " +
+        "Connect the right board and try again.", "err");
       try { await transport.disconnect(); } catch (e) {}
       return;
     }
-    setStatus("Verbonden (" + chipDesc + "). Flashen van " + meta.name + "... kabel laten zitten!");
-    setStatus("Firmware downloaden...");
+    setStatus("Connected (" + chipDesc + "). Flashing " + meta.name + "... leave the cable plugged in!");
+    setStatus("Downloading firmware...");
     const parts = await loadFirmware(id);
     const fileArray = parts.map(p => ({ data: p.data, address: p.offset }));
     const totalBytes = parts.reduce((s, p) => s + p.size, 0);
@@ -551,33 +551,33 @@ async function flashProject(id, btn) {
         done += Math.min(written, parts[fileIndex].size);
         const pct = Math.round(done / totalBytes * 100);
         bar.style.width = pct + "%";
-        setStatus("Flashen... " + pct + "%  (bestand " + (fileIndex + 1) + " van " + parts.length + ")");
+        setStatus("Flashing... " + pct + "%  (file " + (fileIndex + 1) + " of " + parts.length + ")");
       }
     });
     bar.style.width = "100%";
     try { await transport.setRTS(true); await sleep(100); await loader.after(); }
-    catch (e) { log("Reset-melding: " + e); }
-    setStatus("Klaar! " + meta.name + " staat erop. Het bord start vanzelf opnieuw op. " +
-      "Doet hij niks, druk dan kort op RESET of trek de USB-kabel er even uit en weer in.", "ok");
-    log("Klaar met " + meta.name);
+    catch (e) { log("Reset message: " + e); }
+    setStatus("Done! " + meta.name + " is on it. The board restarts by itself. " +
+      "If nothing happens, briefly press RESET or unplug and replug the USB cable.", "ok");
+    log("Done with " + meta.name);
   } catch (err) {
     console.error(err);
     let msg = String(err && err.message ? err.message : err);
     if (/No port selected|not selected/i.test(msg)) {
-      setStatus("Geen poort gekozen, er is niks gebeurd. Klik opnieuw en kies de COM-poort.", "err");
+      setStatus("No port selected, nothing happened. Click again and pick the COM port.", "err");
     } else if (/Failed to connect|sync|timed out|timeout/i.test(msg)) {
-      setStatus("Verbinden mislukt. Houd de BOOT-knop op het bord ingedrukt, klik opnieuw " +
-        "op Verbinden en flashen en laat BOOT los zodra het flashen begint. " +
-        "Controleer ook dat het een datakabel is en dat Arduino IDE / Seriële Monitor dicht is.", "err");
+      setStatus("Connection failed. Hold the BOOT button on the board, click " +
+        "Connect and flash again and release BOOT once flashing starts. " +
+        "Also check it is a data cable and that Arduino IDE / Serial Monitor is closed.", "err");
     } else {
-      setStatus("Er ging iets mis: " + msg + "\nTrek de kabel eruit, sluit opnieuw aan en probeer het nog een keer.", "err");
+      setStatus("Something went wrong: " + msg + "\nUnplug the cable, reconnect and try again.", "err");
     }
     const defText = (err && err.name ? err.name + ": " : "") + msg;
-    attemptErrors.push("Definitieve fout: " + defText);
-    showErrors("Fout - stuur deze regels door:");
-    log("[diag] DEFINITIEVE FOUT: " + defText);
+    attemptErrors.push("Final error: " + defText);
+    showErrors("Error - send these lines:");
+    log("[diag] FINAL ERROR: " + defText);
     if (err && err.stack) log("[diag] Stack: " + String(err.stack).split("\n").slice(0,3).join(" | "));
-    log("[diag] Stuur de regels met [diag] en [esptool] uit dit logvenster door als het blijft misgaan.");
+    log("[diag] Send the [diag] and [esptool] lines from this log if it keeps failing.");
   } finally {
     if (transport) { try { await transport.disconnect(); } catch (e) {} }
     busy = false;
@@ -601,8 +601,8 @@ document.getElementById("copylog").addEventListener("click", async (ev) => {
     try { ok = document.execCommand("copy"); } catch (e2) {}
     ta.remove();
   }
-  btn.textContent = ok ? "Gekopieerd" : "Kopiëren mislukt";
-  setTimeout(() => { btn.textContent = "Log kopiëren"; }, 2500);
+  btn.textContent = ok ? "Copied" : "Copy failed";
+  setTimeout(() => { btn.textContent = "Copy log"; }, 2500);
 });
 
 document.querySelectorAll("button.flash").forEach(btn => {
@@ -629,9 +629,9 @@ window.addEventListener("hashchange", () => {
 });
 showPage(location.hash.replace("#", "") || "home");
 if (!("serial" in navigator)) {
-  log("Let op: deze browser ondersteunt geen Web Serial. Open deze pagina in Chrome of Edge.");
+  log("Note: this browser does not support Web Serial. Open this page in Chrome or Edge.");
 } else {
-  log("Klaar om te flashen. Sluit een bord aan en klik op een project.");
+  log("Ready to flash. Connect a board and click a project.");
 }
 </script>
 </body>

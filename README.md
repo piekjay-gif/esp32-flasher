@@ -1,14 +1,14 @@
 # ESP32 Flasher
 
-Flash ESP32-projecten direct vanuit Chrome of Edge (Web Serial):
+Flash ESP32 projects straight from Chrome or Edge (Web Serial):
 https://piekjay-gif.github.io/esp32-flasher/
 
-Deze repo wordt automatisch gegenereerd door `maak_flasher_site.py`
-(niet met de hand bewerken). Structuur:
+This repo is generated automatically by `maak_flasher_site.py`
+(do not edit by hand). Structure:
 
-- `index.html` - de flasher-pagina (ontwerp, chipcontrole, log)
+- `index.html` - the flasher page (design, chip check, log)
 - `esptool.js` - esptool-js bundle
-- `firmware/manifest.json` - per project de firmware-delen en chunks
-- `firmware/<project>/*.b64` - firmware als base64-tekst in chunks;
-  de pagina haalt ze via fetch() op, voegt ze samen en controleert
-  grootte en SHA-256 voordat er geflasht wordt
+- `firmware/manifest.json` - firmware parts and chunks per project
+- `firmware/<project>/*.b64` - firmware as base64 text in chunks;
+  the page fetches them, joins them and verifies size and SHA-256
+  before flashing
