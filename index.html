@@ -272,10 +272,10 @@
     <div class="grid">
     <section class="card">
       <div class="card-head">
-        <h2>Trolley Power Meter</h2>
+        <h2>Accu Power Meter</h2>
         <span class="badge badge-ver">v2 ESPHome</span>
       </div>
-      <p class="desc">ESPHome power meter for the battery trolley (PZEM). After flashing, join Wi-Fi "Trolley Meter Setup", open 192.168.4.1, enter your home Wi-Fi and it appears in Home Assistant.</p>
+      <p class="desc">ESPHome power meter for the accu (PZEM). After flashing, join Wi-Fi "Accu Meter Setup", open 192.168.4.1, enter your home Wi-Fi and it appears in Home Assistant.</p>
       <div class="badges">
         <span class="badge"><span class="badge-label">Board</span>Classic ESP32 DevKit</span>
         <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
@@ -353,7 +353,7 @@
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Power Meter", "chip": "ESP32", "total": 926768}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976}};
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnostics", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Screen Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Accu Power Meter", "chip": "ESP32", "total": 926720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}, "cyd-spinning-cow": {"name": "CYD Spinning Cow", "chip": "ESP32", "total": 410976}};
 const FIRMWARE = null; // website variant: firmware via fetch(), see loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {
@@ -464,7 +464,7 @@ async function flashProject(id, btn) {
     // Verbinden exact zoals ESP Web Tools (en de Marauder-webflasher):
     // esptool-js 0.7.0, Transport(port), een enkele loader.main().
     // Verbinden/sync op romBaudrate 115200, daarna schakelt esptool-js
-    // zelf om naar baudrate 921600 voor het schrijven (changeBaudrate
+    // zelf om naar baudrate 460800 voor het schrijven (changeBaudrate
     // na de stub); lukt omhoog schakelen niet (bijv. bord reset bij
     // heropenen poort), dan valt de library zelf terug op 115200.
     // Eerdere eigen strategieen (connect() per poging, poort heropenen)
@@ -480,13 +480,13 @@ async function flashProject(id, btn) {
     }
     async function tryMain(mode, label) {
       transport = new Transport(port);
-      loader = new ESPLoader({ transport, baudrate: 921600,
+      loader = new ESPLoader({ transport, baudrate: 460800,
                                romBaudrate: 115200,
                                enableTracing: false, terminal,
                                debugLogging: true });
       log("[diag] Connecting (" + label + ", main(" +
           (mode ? JSON.stringify(mode) : "") +
-          "), esptool-js 0.7.0, sync 115200 -> flashing 921600)");
+          "), esptool-js 0.7.0, sync 115200 -> flashing 460800)");
       chipDesc = await loader.main(mode);
       await loader.flashId();
       log("[diag] Connected (" + label + "): " + chipDesc);
