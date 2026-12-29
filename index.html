@@ -221,7 +221,7 @@
     <div class="category-head">
       <span class="folder" aria-hidden="true"></span>
       <h2>Solar / Energie</h2>
-      <span class="category-count">1 project</span>
+      <span class="category-count">2 projecten</span>
     </div>
     <div class="grid">
     <section class="card">
@@ -243,6 +243,25 @@
       <p class="status" role="status"></p>
       <div class="errbox" hidden></div>
     </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>CYD Solar Dashboard</h2>
+        <span class="badge badge-ver">v1</span>
+      </div>
+      <p class="desc">Zonnepaneel (Victron MPPT via Bluetooth) en trolleyverbruik (PZEM) op een scherm.</p>
+      <div class="badges">
+        <span class="badge"><span class="badge-label">Bord</span>CYD 2,8 inch schermpje (USB-C + micro-USB)</span>
+        <span class="badge"><span class="badge-label">Chip</span>ESP32</span>
+        <span class="badge"><span class="badge-label">Firmware</span>1,76MB</span>
+      </div>
+      <p class="warn"><span class="warn-icon" aria-hidden="true">!</span>Sluit alleen het CYD-schermpje aan, geen ander bord. Dit vervangt de OBD-diagnose op dat schermpje.</p>
+      <div class="card-actions">
+        <button class="flash" data-project="cyd-solar-dashboard">Verbinden en flashen</button>
+      </div>
+      <div class="barwrap" hidden><div class="bar"></div></div>
+      <p class="status" role="status"></p>
+      <div class="errbox" hidden></div>
+    </section>
     </div>
   </section>
 
@@ -259,7 +278,7 @@
 <script src="esptool.js"></script>
 <script>
 "use strict";
-const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnose", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Scherm Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Vermogensmeter", "chip": "ESP32", "total": 1028720}};
+const META = {"cyd-obd-diagnose": {"name": "CYD OBD Diagnose", "chip": "ESP32", "total": 1251104}, "scherm-dashboard": {"name": "Scherm Dashboard (Waveshare 5 inch)", "chip": "ESP32-S3", "total": 1106576}, "devkit-obd-tdi": {"name": "DevKit OBD Dashboard TDI", "chip": "ESP32", "total": 1814240}, "trolley-meter": {"name": "Trolley Vermogensmeter", "chip": "ESP32", "total": 1028720}, "cyd-solar-dashboard": {"name": "CYD Solar Dashboard", "chip": "ESP32", "total": 1844928}};
 const FIRMWARE = null; // website-variant: firmware via fetch(), zie loadFirmware()
 const firmwareCache = {};
 async function sha256Hex(bytes) {

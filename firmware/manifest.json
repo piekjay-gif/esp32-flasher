@@ -50,6 +50,57 @@
         }
       ]
     },
+    "cyd-solar-dashboard": {
+      "name": "CYD Solar Dashboard",
+      "version": "v1",
+      "chip": "ESP32",
+      "total": 1844928,
+      "parts": [
+        {
+          "name": "bootloader.bin",
+          "offset": 4096,
+          "size": 25056,
+          "sha256": "70b01ba160d3586e500589fb54e259161fe56ff07f0599862c97caa4992fade4",
+          "chunks": [
+            "firmware/cyd-solar-dashboard/bootloader.bin.000.b64"
+          ]
+        },
+        {
+          "name": "partitions.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "aaae2888c5a6a348004b5b436f47abb25ae32e72d9003902955a998eda723edd",
+          "chunks": [
+            "firmware/cyd-solar-dashboard/partitions.bin.000.b64"
+          ]
+        },
+        {
+          "name": "boot_app0.bin",
+          "offset": 57344,
+          "size": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "chunks": [
+            "firmware/cyd-solar-dashboard/boot_app0.bin.000.b64"
+          ]
+        },
+        {
+          "name": "app.bin",
+          "offset": 65536,
+          "size": 1808608,
+          "sha256": "add1e33cb19d75c35586ecc28c6656b161e9e69ecfc07a2937a1d7b3fa949a3b",
+          "chunks": [
+            "firmware/cyd-solar-dashboard/app.bin.000.b64",
+            "firmware/cyd-solar-dashboard/app.bin.001.b64",
+            "firmware/cyd-solar-dashboard/app.bin.002.b64",
+            "firmware/cyd-solar-dashboard/app.bin.003.b64",
+            "firmware/cyd-solar-dashboard/app.bin.004.b64",
+            "firmware/cyd-solar-dashboard/app.bin.005.b64",
+            "firmware/cyd-solar-dashboard/app.bin.006.b64",
+            "firmware/cyd-solar-dashboard/app.bin.007.b64"
+          ]
+        }
+      ]
+    },
     "devkit-obd-tdi": {
       "name": "DevKit OBD Dashboard TDI",
       "version": "v22",
