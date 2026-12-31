@@ -2,58 +2,11 @@
   "version": 1,
   "chunkRawBytes": 245760,
   "projects": {
-    "accu-pzem": {
-      "name": "Accu PZEM Meter",
-      "version": "v1 ESPHome",
-      "chip": "ESP32",
-      "total": 888064,
-      "parts": [
-        {
-          "name": "bootloader.bin",
-          "offset": 4096,
-          "size": 26304,
-          "sha256": "7ad748867463497b8a05f8b19df34bec1559569b6c36f93693267d3ea4e43120",
-          "chunks": [
-            "firmware/accu-pzem/bootloader.bin.000.b64"
-          ]
-        },
-        {
-          "name": "partitions.bin",
-          "offset": 32768,
-          "size": 3072,
-          "sha256": "3378acc9026a7b0c84e577c54543ee2c7e04c9233fcdbfd5c6f21e5ed5147790",
-          "chunks": [
-            "firmware/accu-pzem/partitions.bin.000.b64"
-          ]
-        },
-        {
-          "name": "boot_app0.bin",
-          "offset": 57344,
-          "size": 8192,
-          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
-          "chunks": [
-            "firmware/accu-pzem/boot_app0.bin.000.b64"
-          ]
-        },
-        {
-          "name": "app.bin",
-          "offset": 65536,
-          "size": 850496,
-          "sha256": "6aa6c83336e67819ca5aa01dcf5615f0f8727986000d4d65d3886f114d4bb1d6",
-          "chunks": [
-            "firmware/accu-pzem/app.bin.000.b64",
-            "firmware/accu-pzem/app.bin.001.b64",
-            "firmware/accu-pzem/app.bin.002.b64",
-            "firmware/accu-pzem/app.bin.003.b64"
-          ]
-        }
-      ]
-    },
     "cyd-obd-diagnose": {
       "name": "CYD OBD Diagnostics",
-      "version": "v8",
+      "version": "v9",
       "chip": "ESP32",
-      "total": 1406288,
+      "total": 1412480,
       "parts": [
         {
           "name": "bootloader.bin",
@@ -85,8 +38,8 @@
         {
           "name": "app.bin",
           "offset": 65536,
-          "size": 1369968,
-          "sha256": "33e74d3f8d859488ff0e48dd1c0ad076e9f96e41aae15aa499f8c5820cc043b3",
+          "size": 1376160,
+          "sha256": "64e497ac79ba51f8f5d7d97baf273a0437a2d3b1492f2704c7e0ed0d2847e8a6",
           "chunks": [
             "firmware/cyd-obd-diagnose/app.bin.000.b64",
             "firmware/cyd-obd-diagnose/app.bin.001.b64",
@@ -289,54 +242,6 @@
             "firmware/scherm-dashboard/app.bin.002.b64",
             "firmware/scherm-dashboard/app.bin.003.b64",
             "firmware/scherm-dashboard/app.bin.004.b64"
-          ]
-        }
-      ]
-    },
-    "trolley-meter": {
-      "name": "Accu Power Meter",
-      "version": "v9 ESPHome",
-      "chip": "ESP32",
-      "total": 1260064,
-      "parts": [
-        {
-          "name": "bootloader.bin",
-          "offset": 4096,
-          "size": 26304,
-          "sha256": "7ad748867463497b8a05f8b19df34bec1559569b6c36f93693267d3ea4e43120",
-          "chunks": [
-            "firmware/trolley-meter/bootloader.bin.000.b64"
-          ]
-        },
-        {
-          "name": "partitions.bin",
-          "offset": 32768,
-          "size": 3072,
-          "sha256": "3378acc9026a7b0c84e577c54543ee2c7e04c9233fcdbfd5c6f21e5ed5147790",
-          "chunks": [
-            "firmware/trolley-meter/partitions.bin.000.b64"
-          ]
-        },
-        {
-          "name": "boot_app0.bin",
-          "offset": 57344,
-          "size": 8192,
-          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
-          "chunks": [
-            "firmware/trolley-meter/boot_app0.bin.000.b64"
-          ]
-        },
-        {
-          "name": "app.bin",
-          "offset": 65536,
-          "size": 1222496,
-          "sha256": "348736f2a9a7fab77a938bef798e7b869059a12ff20ca8e39f3c89d83a04997e",
-          "chunks": [
-            "firmware/trolley-meter/app.bin.000.b64",
-            "firmware/trolley-meter/app.bin.001.b64",
-            "firmware/trolley-meter/app.bin.002.b64",
-            "firmware/trolley-meter/app.bin.003.b64",
-            "firmware/trolley-meter/app.bin.004.b64"
           ]
         }
       ]
